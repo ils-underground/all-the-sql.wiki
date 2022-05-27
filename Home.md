@@ -17,7 +17,7 @@ Collection Development
 
 [System Administration](https://github.com/ils-underground/all-the-sql/wiki/System-Administration)
 
-Uncategorized
+[Uncategorized](https://github.com/ils-underground/all-the-sql/wiki/Uncategorized)
 
 [Useful Snippets](https://github.com/ils-underground/all-the-sql/wiki/Useful-Snippets)
 
