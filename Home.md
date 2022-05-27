@@ -7,7 +7,7 @@ Queries are organized into the following area
 ***
 Acquisitions
 
-Cataloging
+[Cataloging](https://github.com/ils-underground/all-the-sql/wiki/Cataloging)
 
 [Circulation](https://github.com/ils-underground/all-the-sql/wiki/Circulation)
 
