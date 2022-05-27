@@ -13,7 +13,7 @@ Queries are organized into the following area
 
 Collection Development
 
-Serials
+[Serials](https://github.com/ils-underground/all-the-sql/wiki/Serials)
 
 System Administration
 
