@@ -17,7 +17,7 @@ Serials
 
 System Administration
 
-Useful Snippets
+[Useful Snippets](https://github.com/ils-underground/all-the-sql/wiki/Useful-Snippets)
 
 Other?
 
