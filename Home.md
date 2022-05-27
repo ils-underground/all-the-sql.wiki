@@ -1,0 +1,29 @@
+Welcome to the all-the-sql wiki!
+
+Repository is an attempt to collect basic SQL queries for use with the Sierra ILS system that can be readily adapted by individual libraries.
+
+Queries are organized into the following area
+
+***
+Acquisitions
+
+Cataloging
+
+Circulation
+
+Collection Development
+
+Serials
+
+System Administration
+
+Useful Snippets
+
+Other?
+
+
+***
+Contributors
+Jeremy Goldstein
+
+
