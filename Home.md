@@ -5,7 +5,7 @@ Repository is an attempt to collect basic SQL queries for use with the Sierra IL
 Queries are organized into the following area
 
 ***
-Acquisitions
+[Acquisitions](https://github.com/ils-underground/all-the-sql/wiki/Acquisitions)
 
 [Cataloging](https://github.com/ils-underground/all-the-sql/wiki/Cataloging)
 
