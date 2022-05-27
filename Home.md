@@ -11,8 +11,6 @@ Queries are organized into the following area
 
 [Circulation](https://github.com/ils-underground/all-the-sql/wiki/Circulation)
 
-Collection Development
-
 [Serials](https://github.com/ils-underground/all-the-sql/wiki/Serials)
 
 [System Administration](https://github.com/ils-underground/all-the-sql/wiki/System-Administration)
