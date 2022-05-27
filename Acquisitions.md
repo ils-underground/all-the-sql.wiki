@@ -16,9 +16,8 @@ WHERE cmf.location_code = 'none'
 ```
 
 #### Output
-| record_number | location | accounting_unit | created_date|
-| ------------- | -------- | --------------- | ------------|
-﻿|o13118915a | none | 23 | 2022-01-06|
+| record_number | location | accounting_unit | created_date |
+| ------------- | -------- | --------------- | ------------ |
 |o7420960a | none | 34 | 2021-03-11|
 |o9143202a | none | 5 | 2021-04-26|
 |o6535489a | none | 35 | 2021-12-01|
