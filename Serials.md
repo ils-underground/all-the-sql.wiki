@@ -1,0 +1,46 @@
+### Expected Issues
+Retrieves checkin boxes with a status of expected
+
+```sql
+SELECT
+  b.best_title,
+  cb.enum_level_a,
+  cb.enum_level_b,
+  -- parses chronology level fields to format cover date in a more readable form
+  CASE
+    WHEN cb.chron_level_i ~ '^\d{4}$' AND cb.chron_level_j ~ '^\d{2}$'AND cb.chron_level_k ~ '^\d{2}$' THEN cb.chron_level_j||'-'||cb.chron_level_k||'-'||cb.chron_level_i
+    WHEN cb.chron_level_i ~ '^\d{4}$' AND cb.chron_level_j ~ '^\d{2}$'AND cb.chron_level_k IS NULL THEN cb.chron_level_j||'-'||cb.chron_level_i
+    WHEN (cb.chron_level_k IS NULL OR cb.chron_level_k = '0-') AND cb.chron_level_i ~ '^\d{4}$' AND cb.chron_level_j ~ '^\d{2}(\/|\-)\d{2}$' THEN LEFT(cb.chron_level_j,2)||'-'||cb.chron_level_i||' / '||RIGHT(cb.chron_level_j,2)||'-'||cb.chron_level_i
+    WHEN (cb.chron_level_k IS NULL OR cb.chron_level_k = '0-') AND cb.chron_level_i ~ '^\d{4}(\/|\-)\d{4}$' AND  cb.chron_level_j ~ '^\d{2}(\/|\-)\d{2}$' THEN LEFT(cb.chron_level_j,2)||'-'||LEFT(cb.chron_level_i,4)||' / '||RIGHT(cb.chron_level_j,2)||'-'||RIGHT(cb.chron_level_i,4)
+    WHEN cb.chron_level_i ~ '^\d{4}$' AND cb.chron_level_j ~ '^\d{2}(\/|\-)\d{2}$' AND cb.chron_level_k ~ '^\d{1,2}(\/|\-)\d{1,2}$' THEN LEFT(cb.chron_level_j,2)||'-'||SUBSTRING(cb.chron_level_k,'^[0-9]{1,2}')||'-'||cb.chron_level_i||' / '||RIGHT(cb.chron_level_j,2)||'-'||SUBSTRING(cb.chron_level_k,'\d{1,2}$')||'-'||cb.chron_level_i
+    WHEN cb.chron_level_i ~ '^\d{4}$' AND cb.chron_level_j ~ '^\d{2}$' AND cb.chron_level_k ~ '^\d{1,2}(\/|\-)\d{1,2}$' THEN cb.chron_level_j||'-'||SUBSTRING(cb.chron_level_k,'^\d{1,2}')||'-'||cb.chron_level_i||' / '||cb.chron_level_j||'-'||SUBSTRING(cb.chron_level_k,'\d{1,2}$')||'-'||cb.chron_level_i
+    WHEN cb.chron_level_i ~ '^\d{4}(\/|\-)\d{4}$' AND cb.chron_level_j ~ '^\d{2}(\/|\-)\d{2}$' AND cb.chron_level_k ~ '^\d{1,2}(\/|\-)\d{1,2}$' THEN LEFT(cb.chron_level_j,2)||'-'||SUBSTRING(cb.chron_level_k,'^\d{1,2}')||'-'||LEFT(cb.chron_level_i,4)||' / '||RIGHT(cb.chron_level_j,2)||'-'||SUBSTRING(cb.chron_level_k,'\d{1,2}$')||'-'||RIGHT(cb.chron_level_i,4)
+    ELSE cb.chron_level_i||' '||cb.chron_level_j||' '||cb.chron_level_k
+  END AS cover_date,
+  cb.chron_level_i_trans_date||'-'||cb.chron_level_j_trans_date||'-'||cb.chron_level_k_trans_date AS transaction_date
+FROM sierra_view.bib_record_property b
+JOIN sierra_view.bib_record_holding_record_link l
+ON b.bib_record_id = l.bib_record_id
+JOIN sierra_view.holding_record h
+ON l.holding_record_id = h.id 
+JOIN sierra_view.holding_record_card c
+ON h.id = c.holding_record_id
+JOIN sierra_view.holding_record_cardlink cl
+ON c.id = cl.holding_record_card_id
+JOIN sierra_view.holding_record_box cb
+ON cl.id = cb.holding_record_cardlink_id
+--Limited to expected titles, change status code to search for different boxes
+WHERE cb.box_status_code = 'E'
+ORDER BY 1,2
+```
+
+#### Output
+| best_title | enum_level_a | enum_level_b | cover_date | transaction_date |
+| ---------- | ------------ | ------------ | ---------- | ---------------- |
+| National geographic | 242 | 3 | 09-2022 | 2022-08-22 |
+| National geographic | 242 | 1 | 07-2022 | 2022-06-22 |
+| National review | 74 | 13 | 07-11-2022 | 2022-07-01 |
+| National review | 74 | 12 | 06-27-2022 | 2022-06-17 |
+| National review | 74 | 11 | 06-13-2022 | 2022-06-03 |
+| National wildlife | 60 | 5 | 08-2022 / 09-2022 | 2022-08-19 |
+| National wildlife | 60 | 6 | 10-2022 / 11-2022 | 2022-10-19 |
