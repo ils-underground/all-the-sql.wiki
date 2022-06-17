@@ -35,6 +35,38 @@ p.index_entry, rm.record_num
 | b4010186a | 0000000949electronicbk|
 | b4025298a | 0000000949electronicbk|
 
+### Find unused codes
+
+Finds codes that are not present in any records.  In this example we are finding unused item types.
+
+```sql
+SELECT
+  it.code AS itype_code,
+  it.name AS itype_name
+  
+FROM sierra_view.itype_property_myuser it
+LEFT JOIN sierra_view.item_record i
+ON i.itype_code_num = it.code 
+--Optional location limit
+--AND i.location_code ~ '^ntn'
+
+WHERE it.name != '' 
+GROUP BY 1,2
+HAVING SUM(CASE
+  WHEN i.itype_code_num IS NULL THEN 0
+  ELSE 1
+  END) = 0
+
+ORDER BY it.code
+```
+
+#### Output
+| itype_code | itype_name |
+| ---------- | ---------- |
+| 39 | Word Cass HD ﻿|
+| 115 ﻿| YA VHS F |
+| 122﻿| YA CD-ROM Circ |
+
 ### Items Attached to Multiple Bibs
 
 Identifies items records that have been linked to multiple bib records
