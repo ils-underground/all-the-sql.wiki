@@ -70,12 +70,12 @@ ORDER BY 1,4
 ```
 
 #### Output
-| item_number | location_code | bib_number | title |
-| ----------- | ------------- | ---------- | ----- |
-﻿| i4793892a ﻿| ntnr ﻿| b1738143a ﻿| Atlas of the city of Newton, Massachusetts |
-﻿| i4793892a ﻿| ntnr ﻿| b1775182a ﻿| Insurance maps of Newton, Massachusetts |
-﻿| i4793892a ﻿| ntnr ﻿| b1751708a ﻿| Newton atlases, 1871-1946 |
-﻿| i6754949a ﻿| norae ﻿| b2311991a ﻿| High impact coursebook |
-﻿| i6754949a ﻿| norae ﻿| b2311994a ﻿| High impact teacher's manual |
-﻿| i6754949a ﻿| norae ﻿| b2111553a ﻿| High impact workout |
+| item_number| location_code | bib_number | title |
+| ---------- | ------------- | ---------- | ----- |
+| i4793892a | ntnr ﻿| b1738143a ﻿| Atlas of the city of Newton, Massachusetts |
+| i4793892a ﻿| ntnr ﻿| b1775182a ﻿| Insurance maps of Newton, Massachusetts |
+| i4793892a ﻿| ntnr ﻿| b1751708a ﻿| Newton atlases, 1871-1946 |
+| i6754949a ﻿| norae ﻿| b2311991a ﻿| High impact coursebook |
+| i6754949a ﻿| norae ﻿| b2311994a ﻿| High impact teacher's manual |
+| i6754949a ﻿| norae ﻿| b2111553a ﻿| High impact workout |
 
