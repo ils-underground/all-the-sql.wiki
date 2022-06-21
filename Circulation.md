@@ -67,6 +67,43 @@ ORDER BY 2,3
 | 2022-06-21 | ARLINGTON | on hold | 3008 |
 | 2022-06-21 | ARLINGTON | on holdshelf | 1029 |
 
+### Daily patron totals
+
+Provides counts of the number of unique patrons who checked out items each day and the avg number of items checked out per patron
+```sql
+SELECT
+TO_CHAR(c.transaction_gmt, 'MM-DD-YY') AS "date",
+l.name AS library,
+COUNT(DISTINCT c.id) AS checked_out_items,
+COUNT(DISTINCT c.patron_record_id) AS unique_patron_total,
+--Coalesce and NULLIF functions used to avoid issues with null values and divide by zero errors
+COALESCE(ROUND(COUNT(DISTINCT c.id)::NUMERIC/NULLIF(COUNT(DISTINCT c.patron_record_id),0),2),0) AS avg_checkouts_per_patron
+
+FROM
+sierra_view.circ_trans c
+JOIN
+sierra_view.statistic_group_myuser s
+ON
+c.stat_group_code_num = s.code
+JOIN
+sierra_view.location_myuser l
+ON
+s.location_code = l.code
+
+WHERE
+c.op_code = 'o'
+GROUP BY 1,2
+ORDER BY 1,2
+```
+
+#### Output    
+| date | library | checked_out_items | unique_patron_total | avg_checkouts_per_patron |
+| ---- | ------- | ----------------- | ------------------- | ------------------------ |
+| 05-16-22 | ACTON | 137 | 52 | 2.63 |
+| 05-16-22 | ARLINGTON | 382 | 104 | 3.67 |
+| 05-16-22 | ASHLAND | 103 | 24 | 4.29 |
+| 05-16-22 | BEDFORD | 168 | 43 | 3.91 |
+
 
 ### High Demand Holds
 
