@@ -32,6 +32,42 @@ ORDER BY 1
 | 2022-04-19 | 35486 | 41039 | 16250 | 6327 | 7588 | 196 | 0|
 | 2022-04-20 | 26919 | 29142 | 13980 | 6114 | 5013 | 125 | 0|
 
+
+### Daily hold totals
+
+Provides a current snapshot of the number items on hold for, in transit to or on the holdshelf at each location
+```sql
+SELECT
+to_char(NOW(),'YYYY-MM-DD') AS "date",
+l.name AS library,
+CASE
+	WHEN h.status = '0' THEN 'on hold'
+	WHEN h.status = 't' THEN 'in transit'
+	ELSE 'on holdshelf'
+END AS status,
+COUNT(h.id) AS total
+
+FROM sierra_view.hold h
+JOIN sierra_view.location_myuser l
+--the first three characters of our location codes designate the building
+--by joining on those three alone we can pull the building name from the location_myuser table as opposed to building/pickup_location
+ON SUBSTRING(h.pickup_location_code,1,3) = l.code
+
+GROUP BY 1,2,3
+ORDER BY 2,3
+```
+
+#### Output    
+| date | library| status | total |
+| ---- | -------| ------ | ----- |
+| 2022-06-21 | ACTON/WEST | in transit | 27 |
+| 2022-06-21 | ACTON/WEST | on hold | 28 |
+| 2022-06-21 | ACTON/WEST | on holdshelf | 9 |
+| 2022-06-21 | ARLINGTON | in transit | 1005 |
+| 2022-06-21 | ARLINGTON | on hold | 3008 |
+| 2022-06-21 | ARLINGTON | on holdshelf | 1029 |
+
+
 ### High Demand Holds
 
 Reproduces the High Demand Holds Report for a specified pickup location
